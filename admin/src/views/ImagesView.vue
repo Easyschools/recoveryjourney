@@ -8,15 +8,15 @@
         <strong>{{ slot.label }}</strong><br>
         <small style="opacity:.55">صفحة {{ slot.page }}</small>
         <div style="aspect-ratio:4/3;margin:12px 0;border-radius:10px;overflow:hidden;background:#eef0f4;display:flex;align-items:center;justify-content:center">
-          <img v-if="images[slot.key]" :src="images[slot.key]" :alt="slot.label" style="width:100%;height:100%;object-fit:cover" />
-          <span v-else style="opacity:.5;font-size:12px">لا توجد صورة</span>
+          <img :src="images[slot.key] || `${siteUrl}/assets/photos/${slot.key}.jpg`" :alt="slot.label" style="width:100%;height:100%;object-fit:cover" />
         </div>
+        <small style="opacity:.6;display:block;margin-bottom:8px">{{ images[slot.key] ? 'صورة مرفوعة من لوحة التحكم' : 'الصورة الافتراضية للموقع' }}</small>
         <div style="display:flex;gap:8px;align-items:center">
           <label class="btn btn-primary btn-sm" style="cursor:pointer">
             {{ busy === slot.key ? 'جارٍ الرفع...' : images[slot.key] ? 'تغيير الصورة' : 'رفع صورة' }}
             <input type="file" accept="image/jpeg,image/png,image/webp" hidden :disabled="!!busy" @change="upload(slot.key, $event)" />
           </label>
-          <button v-if="images[slot.key]" class="btn btn-danger btn-sm" :disabled="!!busy" @click="remove(slot)">حذف</button>
+          <button v-if="images[slot.key]" class="btn btn-danger btn-sm" :disabled="!!busy" @click="remove(slot)">استعادة الافتراضية</button>
         </div>
       </div>
     </div>
@@ -37,6 +37,7 @@ const slots = [
   { key: 'detox_center', page: 'سحب السموم', label: 'مركز سحب السموم' },
   { key: 'family_session', page: 'للعائلة', label: 'جلسات الأسرة' },
 ]
+const siteUrl = import.meta.env.VITE_SITE_URL || 'http://localhost:4200'
 const images = ref({}), busy = ref(''), msg = ref(null)
 
 onMounted(() => run('load', () => api.getImages()))
@@ -61,6 +62,6 @@ function upload(key, event) {
 }
 
 function remove(slot) {
-  if (confirm(`حذف صورة "${slot.label}"؟`)) run(slot.key, () => api.deleteImage(slot.key), 'تم حذف الصورة')
+  if (confirm(`حذف الصورة المرفوعة لـ "${slot.label}" والرجوع للصورة الافتراضية؟`)) run(slot.key, () => api.deleteImage(slot.key), 'تم حذف الصورة')
 }
 </script>

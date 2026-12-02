@@ -13,7 +13,7 @@ import { ApiService } from '../../services/api.service';
 })
 export class SiteImageComponent {
   @Input() set slot(value: string) {
-    this.url$ = this.api.getImages().pipe(map(images => images[value]));
+    this.url$ = this.api.getImages().pipe(map(images => images[value] || `/assets/photos/${value}.jpg`));
   }
   @Input() boxClass = 'photo-box';
   @Input() label = '';
