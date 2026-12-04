@@ -108,5 +108,7 @@ class DatabaseSeeder extends Seeder
                 array_merge($faq, ['sort_order' => $i, 'is_active' => true])
             );
         }
+
+        $this->call(GallerySeeder::class);
     }
 }

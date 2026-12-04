@@ -29,7 +29,7 @@ input, textarea, select { font-family: inherit; }
 .nav-item:hover, .nav-item.active { background: rgba(255,255,255,.08); color: #fff; }
 .nav-item.active { border-inline-start: 3px solid var(--gold); }
 .nav-icon { font-size: 16px; min-width: 20px; text-align: center; }
-.sidebar-footer { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; opacity: .5; }
+.sidebar-footer { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; }
 .main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
 .topbar { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 0 28px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
 .topbar h1 { font-size: 18px; }
@@ -46,6 +46,8 @@ input, textarea, select { font-family: inherit; }
 .btn-gold { background: var(--gold); color: var(--navy); }
 .btn-danger { background: #dc2626; color: #fff; }
 .btn-ghost { background: transparent; color: var(--navy); border: 1px solid #d1d5db; }
+.sidebar-footer .btn-ghost { color: #fff; border-color: rgba(255,255,255,.45); opacity: 1; }
+.sidebar-footer .btn-ghost:hover { background: rgba(255,255,255,.12); }
 .btn:hover { opacity: .85; }
 .btn:disabled { opacity: .45; cursor: default; }
 .btn-sm { padding: 6px 12px; font-size: 13px; }
