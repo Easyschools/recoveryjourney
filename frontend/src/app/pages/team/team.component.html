@@ -36,6 +36,11 @@
         </div>
       </div>
     </div>
+
+    <section class="gallery-section">
+      <div class="section-head"><span class="eyebrow">{{ isAr ? 'صور المركز' : 'Photos' }}</span></div>
+      <app-gallery page="team" [label]="isAr ? 'صور المركز' : 'Center photo'"></app-gallery>
+    </section>
   </div>
   <app-cta-band [lang]="lang.lang"></app-cta-band>
 </div>

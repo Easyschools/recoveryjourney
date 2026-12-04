@@ -54,6 +54,19 @@ export default {
   uploadImage: (slot, formData) => http.post(`/admin/images/${slot}`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
   deleteImage: slot => http.delete(`/admin/images/${slot}`),
 
+  // Photo galleries
+  getGalleries: () => http.get('/galleries'),
+  uploadGallery: (page, formData) => http.post(`/admin/galleries/${page}`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  reorderGallery: (page, ids) => http.post(`/admin/galleries/${page}/reorder`, { ids }),
+  deleteGalleryImage: id => http.delete(`/admin/gallery-images/${id}`),
+
+  // Articles
+  getArticles: () => http.get('/admin/articles'),
+  getArticle: id => http.get(`/admin/articles/${id}`),
+  createArticle: formData => http.post('/admin/articles', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  updateArticle: (id, formData) => http.post(`/admin/articles/${id}`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  deleteArticle: id => http.delete(`/admin/articles/${id}`),
+
   // Settings
   getSettings: () => http.get('/admin/settings'),
   updateSettings: settings => http.put('/admin/settings', { settings }),

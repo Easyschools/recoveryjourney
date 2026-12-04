@@ -34,6 +34,11 @@
       <app-site-image slot="about_sessions" style="display:block" [label]="isAr ? 'صورة غرفة الجلسات' : 'Session room'"></app-site-image>
       <app-site-image slot="about_common" style="display:block" [label]="isAr ? 'صورة المساحات المشتركة' : 'Common areas'"></app-site-image>
     </div>
+
+    <section class="gallery-section">
+      <div class="section-head"><span class="eyebrow">{{ isAr ? 'صور المركز' : 'Photos' }}</span></div>
+      <app-gallery page="about" [label]="isAr ? 'صور المركز' : 'Center photo'"></app-gallery>
+    </section>
   </div>
 
   <app-cta-band [lang]="lang.lang"></app-cta-band>

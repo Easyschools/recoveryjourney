@@ -45,12 +45,13 @@ const nav = [
   { to: '/pages', icon: '📄', label: 'المحتوى (الصفحات)' },
   { to: '/faqs', icon: '❓', label: 'الأسئلة الشائعة' },
   { to: '/team', icon: '👥', label: 'الفريق' },
+  { to: '/articles', icon: '📰', label: 'مقالات' },
   { to: '/images', icon: '🖼️', label: 'صور الموقع' },
   { to: '/services', icon: '🩺', label: 'الخدمات والعلاجات' },
   { to: '/settings', icon: '⚙️', label: 'الإعدادات العامة' },
   { to: '/submissions', icon: '📬', label: 'رسائل التواصل' },
 ]
-const titles = { '/pages': 'المحتوى', '/faqs': 'الأسئلة الشائعة', '/team': 'الفريق', '/services': 'الخدمات', '/images': 'صور الموقع', '/settings': 'الإعدادات', '/submissions': 'رسائل التواصل' }
+const titles = { '/pages': 'المحتوى', '/faqs': 'الأسئلة الشائعة', '/team': 'الفريق', '/services': 'الخدمات', '/images': 'صور الموقع', '/articles': 'مقالات', '/settings': 'الإعدادات', '/submissions': 'رسائل التواصل' }
 const currentTitle = computed(() => titles[route.path] || 'لوحة التحكم')
 
 async function logout() {

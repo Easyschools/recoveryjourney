@@ -33,6 +33,11 @@
         <span class="therapy-code" dir="ltr">{{ t.code }}</span>
       </div>
     </div>
+
+    <section class="gallery-section">
+      <div class="section-head"><span class="eyebrow">{{ isAr ? 'صور المركز' : 'Photos' }}</span></div>
+      <app-gallery page="services" [label]="isAr ? 'صور المركز' : 'Center photo'"></app-gallery>
+    </section>
   </div>
   <app-cta-band [lang]="lang.lang"></app-cta-band>
 </div>

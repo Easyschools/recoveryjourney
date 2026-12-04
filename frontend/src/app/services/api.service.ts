@@ -18,6 +18,31 @@ export class ApiService {
     );
   }
 
+  private galleries$?: Observable<Record<string, { id: number; url: string }[]>>;
+  private galleryDefaults$?: Observable<Record<string, string[]>>;
+
+  getGalleries(): Observable<Record<string, { id: number; url: string }[]>> {
+    return this.galleries$ ??= this.http.get<Record<string, { id: number; url: string }[]>>(`${this.base}/galleries`).pipe(
+      catchError(() => of({})),
+      shareReplay(1),
+    );
+  }
+
+  getGalleryDefaults(): Observable<Record<string, string[]>> {
+    return this.galleryDefaults$ ??= this.http.get<Record<string, string[]>>('/assets/photos/gallery/defaults.json').pipe(
+      catchError(() => of({})),
+      shareReplay(1),
+    );
+  }
+
+  getArticles(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.base}/articles`).pipe(catchError(() => of([])));
+  }
+
+  getArticle(id: string): Observable<any> {
+    return this.http.get(`${this.base}/articles/${id}`);
+  }
+
   getPages(): Observable<any[]> {
     return this.http.get<any[]>(`${this.base}/pages`).pipe(catchError(() => of([])));
   }

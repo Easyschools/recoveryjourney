@@ -58,6 +58,17 @@
     </div>
   </section>
 
+  <!-- Photos -->
+  <section class="home-gallery">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{{ isAr ? 'صور المركز' : 'Photos' }}</span>
+        <h2>{{ isAr ? 'جولة داخل المركز' : 'A look inside the center' }}</h2>
+      </div>
+      <app-gallery page="home" [label]="isAr ? 'صور المركز' : 'Center photo'"></app-gallery>
+    </div>
+  </section>
+
   <!-- Services -->
   <section class="services-section">
     <div class="container">
@@ -127,6 +138,27 @@
           <span>{{ cms.text('home.familySteps' + i, isAr ? s.ar : s.en) }}</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Latest articles -->
+  <section class="home-articles" *ngIf="articles.length">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{{ isAr ? 'مقالات' : 'Articles' }}</span>
+        <h2>{{ isAr ? 'أحدث المقالات' : 'Latest articles' }}</h2>
+      </div>
+      <div class="articles-grid">
+        <a class="article-card" *ngFor="let a of articles" [routerLink]="prefix + '/articles/' + a.id">
+          <span class="article-card-cover"><img *ngIf="a.cover_url" [src]="a.cover_url" [alt]="isAr ? a.title_ar : (a.title_en || a.title_ar)" loading="lazy"></span>
+          <span class="article-card-body">
+            <span class="article-card-title">{{ isAr ? a.title_ar : (a.title_en || a.title_ar) }}</span>
+            <span class="article-card-excerpt">{{ isAr ? a.excerpt_ar : (a.excerpt_en || a.excerpt_ar) }}</span>
+            <span class="article-more">{{ isAr ? 'اقرأ المقال' : 'Read article' }}</span>
+          </span>
+        </a>
+      </div>
+      <div class="faq-more"><a [routerLink]="prefix + '/articles'" class="btn-navy">{{ isAr ? 'كل المقالات' : 'All articles' }}</a></div>
     </div>
   </section>
 

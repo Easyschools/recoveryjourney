@@ -26,6 +26,7 @@ export class HeaderComponent {
       { label: this.isAr ? 'رحلة العلاج' : 'Journey', path: `${prefix}/journey` },
       { label: this.isAr ? 'للعائلة' : 'Family', path: `${prefix}/family` },
       { label: this.isAr ? 'الأسئلة الشائعة' : 'FAQ', path: `${prefix}/faq` },
+      { label: this.isAr ? 'مقالات' : 'Articles', path: `${prefix}/articles` },
     ];
   }
 

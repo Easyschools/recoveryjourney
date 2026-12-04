@@ -13,6 +13,7 @@ export class HomeComponent implements OnInit {
   services: any[] = [];
   therapies: any[] = [];
   faqs: any[] = [];
+  articles: any[] = [];
 
   constructor(public cms: PageContentService, public lang: LangService, private api: ApiService) {}
 
@@ -49,5 +50,6 @@ export class HomeComponent implements OnInit {
       this.therapies = s.filter((x: any) => x.type === 'therapy');
     });
     this.api.getFaqs().subscribe(f => this.faqs = f.slice(0, 5));
+    this.api.getArticles().subscribe(a => this.articles = a.slice(0, 3));
   }
 }

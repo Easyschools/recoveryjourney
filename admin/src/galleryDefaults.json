@@ -1,0 +1,34 @@
+{
+ "home": [
+  "/assets/photos/gallery/03.jpg",
+  "/assets/photos/gallery/09.jpg",
+  "/assets/photos/gallery/40.jpg",
+  "/assets/photos/gallery/02.jpg",
+  "/assets/photos/gallery/34.jpg",
+  "/assets/photos/gallery/26.jpg"
+ ],
+ "about": [
+  "/assets/photos/gallery/27.jpg",
+  "/assets/photos/gallery/22.jpg",
+  "/assets/photos/gallery/37.jpg",
+  "/assets/photos/gallery/04.jpg",
+  "/assets/photos/gallery/30.jpg"
+ ],
+ "detox": [
+  "/assets/photos/gallery/04.jpg",
+  "/assets/photos/gallery/19.jpg",
+  "/assets/photos/gallery/28.jpg",
+  "/assets/photos/gallery/11.jpg"
+ ],
+ "team": [
+  "/assets/photos/gallery/06.jpg",
+  "/assets/photos/gallery/05.jpg",
+  "/assets/photos/gallery/02.jpg"
+ ],
+ "services": [
+  "/assets/photos/gallery/08.jpg",
+  "/assets/photos/gallery/38.jpg",
+  "/assets/photos/gallery/36.jpg",
+  "/assets/photos/gallery/25.jpg"
+ ]
+}

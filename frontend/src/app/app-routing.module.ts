@@ -11,6 +11,7 @@ const routes: Routes = [
   { path: 'journey', loadChildren: () => import('./pages/journey/journey.module').then(m => m.JourneyModule) },
   { path: 'family', loadChildren: () => import('./pages/family/family.module').then(m => m.FamilyModule) },
   { path: 'faq', loadChildren: () => import('./pages/faq/faq.module').then(m => m.FaqModule) },
+  { path: 'articles', loadChildren: () => import('./pages/articles/articles.module').then(m => m.ArticlesModule) },
   { path: 'contact', loadChildren: () => import('./pages/contact/contact.module').then(m => m.ContactModule) },
 
   // English routes with /en prefix
@@ -22,6 +23,7 @@ const routes: Routes = [
   { path: 'en/journey', loadChildren: () => import('./pages/journey/journey.module').then(m => m.JourneyModule) },
   { path: 'en/family', loadChildren: () => import('./pages/family/family.module').then(m => m.FamilyModule) },
   { path: 'en/faq', loadChildren: () => import('./pages/faq/faq.module').then(m => m.FaqModule) },
+  { path: 'en/articles', loadChildren: () => import('./pages/articles/articles.module').then(m => m.ArticlesModule) },
   { path: 'en/contact', loadChildren: () => import('./pages/contact/contact.module').then(m => m.ContactModule) },
 
   { path: '**', redirectTo: '' },

@@ -22,6 +22,10 @@
       </div>
     </div>
     <app-site-image slot="detox_center" style="display:block;margin-top:40px" [label]="isAr ? 'صورة مركز سحب السموم' : 'Detox center photo'"></app-site-image>
+    <section class="gallery-section">
+      <div class="section-head"><span class="eyebrow">{{ isAr ? 'صور المركز' : 'Photos' }}</span></div>
+      <app-gallery page="detox" [label]="isAr ? 'صور المركز' : 'Center photo'"></app-gallery>
+    </section>
   </div>
   <app-cta-band [lang]="lang.lang"></app-cta-band>
 </div>
